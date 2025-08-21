@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telegram Mini App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+    }
+    header {
+      padding: 20px;
+      background: #1e293b;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    header h1 { margin: 0; font-size: 1.8rem; }
+    nav {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 15px 0;
+    }
+    nav button {
+      padding: 10px 20px; border: none; border-radius: 8px;
+      background: #3b82f6; color: white; cursor: pointer; transition: 0.3s;
+    }
+    nav button:hover { background: #2563eb; }
+    section {
+      margin: 20px auto; max-width: 800px;
+      background: rgba(255,255,255,0.05);
+      padding: 20px; border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin-top: 15px;
+    }
+    table, th, td { border: 1px solid rgba(255,255,255,0.2); }
+    th, td { padding: 10px; text-align: center; }
+    form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+    input, select {
+      padding: 10px; border-radius: 6px; border: none;
+    }
+    .notification {
+      background: #10b981; padding: 10px; margin: 15px 0;
+      border-radius: 6px; display: none;
+    }
+    footer {
+      text-align: center; padding: 15px; margin-top: 30px;
+      font-size: 0.9rem; opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚀 ميني أب تيليجرام</h1>
+    <p id="user-info">لم يتم تسجيل الدخول</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('home')">🏠 الرئيسية</button>
+    <button onclick="showSection('table')">📊 جدول</button>
+    <button onclick="showSection('form')">📝 نموذج</button>
+  </nav>
+
+  <section id="home">
+    <h2>مرحبًا بك 👋</h2>
+    <p>هذا مثال على ميني أب كامل يدعم اللغة العربية والإنجليزية.</p>
+  </section>
+
+  <section id="table" style="display:none;">
+    <h2>📊 جدول بيانات</h2>
+    <table>
+      <tr><th>الاسم</th><th>العمر</th><th>البلد</th></tr>
+      <tr><td>أحمد</td><td>25</td><td>تونس</td></tr>
+      <tr><td>سارة</td><td>30</td><td>مصر</td></tr>
+      <tr><td>محمد</td><td>28</td><td>المغرب</td></tr>
+    </table>
+  </section>
+
+  <section id="form" style="display:none;">
+    <h2>📝 نموذج إدخال</h2>
+    <form onsubmit="submitForm(event)">
+      <input type="text" placeholder="ادخل اسمك" required>
+      <select>
+        <option>اختر بلدك</option>
+        <option>تونس</option>
+        <option>مصر</option>
+        <option>المغرب</option>
+      </select>
+      <button type="submit">إرسال ✅</button>
+    </form>
+    <div class="notification" id="notification">تم إرسال البيانات بنجاح ✅</div>
+  </section>
+
+  <footer>© 2025 - Telegram Mini App Example</footer>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    // Telegram WebApp API
+    const tg = window.Telegram.WebApp;
+    tg.expand(); // اجعل التطبيق يظهر بكامل الشاشة
+
+    if (tg.initDataUnsafe?.user) {
+      document.getElementById('user-info').innerText =
+        `مرحبًا ${tg.initDataUnsafe.user.first_name} 👤`;
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('notification').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('notification').style.display = 'none';
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
